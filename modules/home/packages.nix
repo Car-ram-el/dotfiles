@@ -12,6 +12,8 @@
     sd
     tree
     gnumake
+    just # Command runner for the justfile
+    tree-sitter # CLI used by nvim-treesitter to build parsers
 
     # Nix dev
     cachix
@@ -23,6 +25,10 @@
     # On ubuntu, we need this less for `man home-configuration.nix`'s pager to
     # work.
     less
+
+    ghc
+    cabal-install
+    haskell-language-server
   ];
 
   # Programs natively supported by home-manager.

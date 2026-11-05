@@ -1,5 +1,7 @@
-{ ... }:
+{ config, ... }:
 {
+  home.sessionPath = [ "$HOME/.local/bin" ];
+
   programs = {
     # on macOS, you probably don't need this
     bash = {
@@ -36,10 +38,11 @@
     starship = {
       enable = true;
       settings = {
+        add_newline = false;
         username = {
           style_user = "blue bold";
           style_root = "red bold";
-          format = "[$user]($style) ";
+          format = "[${config.me.fullname}]($style) ";
           disabled = false;
           show_always = true;
         };

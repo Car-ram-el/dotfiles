@@ -12,7 +12,7 @@ in
   # And used all around in /modules/home/*
   me = {
     username = "nitya.agarwal";
-    fullname = "nitya.agarwal";
+    fullname = "legend";
     email = "nitya.agarwal@juspay.in";
   };
 
