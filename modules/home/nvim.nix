@@ -1,0 +1,115 @@
+{ flake, config, ... }:
+
+{
+  imports = [ flake.inputs.nixvim.homeModules.nixvim ];
+
+  programs.nixvim = {
+    enable = true;
+    defaultEditor = true;
+    viAlias = true;
+    vimAlias = true;
+
+    globals = {
+      mapleader = " ";
+      maplocalleader = " ";
+    };
+   
+    # indentation
+    opts = {
+      number = true;
+      relativenumber = false;
+      foldlevelstart = 99;
+      expandtab = true;
+      shiftwidth = 2;
+      tabstop = 2;
+      smartindent = true;
+      breakindent = true;
+    };
+    plugins.guess-indent.enable = true;
+
+    # completion
+    plugins.blink-cmp = {
+      enable = true;
+      settings.keymap.preset = "super-tab";
+    };
+    plugins.friendly-snippets.enable = true;
+    plugins.nvim-autopairs.enable = true;
+
+    # lsp
+    plugins.lspconfig.enable = true;
+    lsp.servers = {
+      nixd.enable = true;
+      lua_ls.enable = true;
+      ts_ls.enable = true;
+      pyright.enable = true;
+      bashls.enable = true;
+      hls = { enable = true; package = null; };
+      rust_analyzer = { enable = true; package = null; };
+    };
+    lsp.keymaps = [
+      { key = "gd"; lspBufAction = "definition"; }
+    ];
+    diagnostic.settings.virtual_text = true;	
+
+    plugins.telescope = {
+      enable = true;
+      extensions.fzf-native.enable = true;
+      settings = {
+        defaults = {
+          sorting_strategy = "ascending";
+          layout_config.prompt_position = "bottom";
+          path_display = [ "truncate" ];
+        };
+        pickers.find_files = {
+          hidden = true;
+          file_ignore_patterns = [ "^%.git/" ];
+        };
+      };
+      keymaps = {
+        "<leader>sf" = { action = "find_files"; options.desc = "Find files"; };
+        "<leader>fg" = { action = "live_grep"; options.desc = "Grep in project"; };
+        "<leader>fw" = { action = "grep_string"; options.desc = "Grep word under cursor"; };
+        "<leader>fb" = { action = "buffers"; options.desc = "Find buffers"; };
+        "<leader>fr" = { action = "oldfiles"; options.desc = "Recent files"; };
+        "<leader>fh" = { action = "help_tags"; options.desc = "Help tags"; };
+        "<leader>fk" = { action = "keymaps"; options.desc = "Keymaps"; };
+        "<leader>fd" = { action = "diagnostics"; options.desc = "Diagnostics"; };
+        "<leader>f/" = { action = "current_buffer_fuzzy_find"; options.desc = "Search in buffer"; };
+        "<leader><leader>" = { action = "resume"; options.desc = "Resume last picker"; };
+      };
+    };
+    
+    plugins.treesitter = {
+      enable = true;
+      highlight.enable = true;
+      indent.enable = true;
+      folding.enable = true;
+      grammarPackages = with config.programs.nixvim.plugins.treesitter.package.builtGrammars; [
+        bash
+        c
+        diff
+        haskell
+        html
+        javascript
+        json
+        lua
+        luadoc
+        markdown
+        markdown_inline
+        nix
+        python
+        query
+        regex
+        rust
+        toml
+        tsx
+        typescript
+        vim
+        vimdoc
+        yaml
+      ];
+    };
+
+    clipboard.register="unnamedplus";
+  };
+}

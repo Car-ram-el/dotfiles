@@ -29,6 +29,11 @@
     ghc
     cabal-install
     haskell-language-server
+
+    gitleaks
+    pkg-config
+    postgresql
+    nodejs
   ];
 
   # Programs natively supported by home-manager.
@@ -46,5 +51,6 @@
       enable = true;
       #host = ""; #In case you wish to use a server other than tmate.io
     };
+    tmux.enable = true;
   };
 }
