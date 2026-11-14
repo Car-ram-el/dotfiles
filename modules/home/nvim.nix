@@ -17,13 +17,14 @@
     # indentation
     opts = {
       number = true;
-      relativenumber = false;
+      relativenumber = true;
       foldlevelstart = 99;
       expandtab = true;
       shiftwidth = 2;
       tabstop = 2;
       smartindent = true;
       breakindent = true;
+      guicursor = "";
     };
     plugins.guess-indent.enable = true;
 
@@ -109,7 +110,39 @@
         yaml
       ];
     };
+    
+    plugins.which-key = {
+      enable = true;
+      settings.icons.mappings = false;
+    };
 
     clipboard.register="unnamedplus";
+
+    # # insert mode -> abs line no.; other modes -> relativenumber
+    # autoGroups = {
+    #   numbertoggle = { clear = true; };
+    # };
+
+    # autoCmd = [
+    #   {
+    #     event = [ "BufEnter" "FocusGained" "InsertLeave" "WinEnter" ];
+    #     group = "numbertoggle";
+    #     pattern = "*";
+    #     command = "if &nu && mode() != 'i' | set rnu | endif";
+    #   }
+    #   {
+    #     event = [ "BufLeave" "FocusLost" "InsertEnter" "WinLeave" ];
+    #     group = "numbertoggle";
+    #     pattern = "*";
+    #     command = "if &nu | set nornu | endif";
+    #   }
+    # ];
+    
+    # esc alternative
+    keymaps = [
+      { mode = "i"; key = "kj"; action = "<Esc>"; }
+      { mode = "c"; key = "kj"; action = "<C-c>"; }
+      { mode = "t"; key = "kj"; action = "<C-\\><C-n>"; }
+    ];
   };
 }

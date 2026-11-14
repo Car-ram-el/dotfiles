@@ -2,7 +2,8 @@
 {
   targets.darwin.linkApps.enable = false;
   targets.darwin.copyApps.enable = true;
-
+  targets.darwin.copyApps.enableChecks = false;
+  
   home.packages = [ pkgs.maccy ];
 
   programs.ghostty = {
