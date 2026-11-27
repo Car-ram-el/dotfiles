@@ -12,12 +12,15 @@
     settings = {
       font-family = "JetBrains Mono";
       font-size = 14;
-      theme = "Catppuccin Frappe";
+      theme = "Spacedust";
       mouse-hide-while-typing = true;
       window-decoration = true;
       background-blur-radius = 20;
       macos-option-as-alt = true;
-      keybind = [ "cmd+m=text:\\x1bm" ];
+      keybind = [ 
+        "cmd+m=text:\\x1bm"
+        "global:ctrl+s=toggle_quick_terminal"
+      ];
     };
   };
 

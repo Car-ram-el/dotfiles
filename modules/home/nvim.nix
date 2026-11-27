@@ -50,7 +50,11 @@
     lsp.keymaps = [
       { key = "gd"; lspBufAction = "definition"; }
     ];
-    diagnostic.settings.virtual_text = true;	
+    diagnostic.settings = {
+      virtual_text = true;
+      float = { border = "rounded"; source = true; };
+      jump = { float = true; };
+    };
 
     plugins.telescope = {
       enable = true;
@@ -115,6 +119,16 @@
       enable = true;
       settings.icons.mappings = false;
     };
+    
+    plugins.nvim-tree = {
+      enable = true;
+      filesystemWatchers.enable = false;
+      settings.renderer = {
+        add_trailing = true; # "dir/" = folders w/o icons
+        indent_markers.enable = true;
+        icons.show = { file = false; folder = false; folder_arrow = false; git = true; };
+      };
+    };
 
     clipboard.register="unnamedplus";
 
@@ -143,6 +157,9 @@
       { mode = "i"; key = "kj"; action = "<Esc>"; }
       { mode = "c"; key = "kj"; action = "<C-c>"; }
       { mode = "t"; key = "kj"; action = "<C-\\><C-n>"; }
+      { mode = "n"; key = "<leader>e"; action = "<cmd>NvimTreeToggle<cr>"; options.desc = "File tree"; }
+      { mode = "n"; key = "<C-h>"; action = "<C-w>h"; options.desc = "Go to left window"; }
+      { mode = "n"; key = "<C-l>"; action = "<C-w>l"; options.desc = "Go to right window"; }
     ];
   };
 }
