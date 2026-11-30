@@ -1,6 +1,10 @@
 { config, lib, ... }:
 let
-  secretNames = [ "JIRA_API_TOKEN" "BITBUCKET_TOKEN" "GSHEET_WEBAPP_SECRET" ];
+  secretNames = [ 
+    "JIRA_API_TOKEN" 
+    "BITBUCKET_TOKEN" 
+    "GSHEET_WEBAPP_SECRET" 
+  ];
   secretsFile = "${config.home.homeDirectory}/.config/secrets/env";
 in
 {
