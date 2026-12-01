@@ -122,7 +122,7 @@
     
     plugins.nvim-tree = {
       enable = true;
-      filesystemWatchers.enable = false;
+      settings.filesystem_watchers.enable = false;
       settings.renderer = {
         add_trailing = true; # "dir/" = folders w/o icons
         indent_markers.enable = true;
