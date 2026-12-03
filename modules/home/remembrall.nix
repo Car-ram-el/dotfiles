@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 let
   home = config.home.homeDirectory;
 in
@@ -11,7 +11,9 @@ in
       WorkingDirectory = "${home}/bar-sides/remembrall";
       RunAtLoad = true;
       KeepAlive = true;
-      EnvironmentVariables.PATH = "${pkgs.terminal-notifier}/bin:${home}/.nix-profile/bin:/usr/bin:/bin";
+      # pkgs.terminal-notifier is 2.0.0, which hangs here; this link is a GC root to 3.1.0:
+      # nix build nixpkgs#terminal-notifier -o ~/.local/state/remembrall-notifier
+      EnvironmentVariables.PATH = "${home}/.local/state/remembrall-notifier/bin:${home}/.nix-profile/bin:/usr/bin:/bin";
       StandardErrorPath = "${home}/Library/Logs/remembrall.err.log";
     };
   };
