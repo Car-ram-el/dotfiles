@@ -13,6 +13,7 @@
     tree
     gnumake
     just # Command runner for the justfile
+    python3 # real python on PATH; Apple's /usr/bin stub fails under nix devshell DEVELOPER_DIR
     tree-sitter # CLI used by nvim-treesitter to build parsers
 
     # Nix dev
