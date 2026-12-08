@@ -25,6 +25,8 @@
       smartindent = true;
       breakindent = true;
       guicursor = "";
+      ignorecase = true;
+      smartcase = true;
     };
     plugins.guess-indent.enable = true;
 

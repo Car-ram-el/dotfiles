@@ -30,6 +30,7 @@
     ghc
     cabal-install
     haskell-language-server
+    haskellPackages.hoogle
 
     gitleaks
     pkg-config
@@ -52,6 +53,35 @@
       enable = true;
       #host = ""; #In case you wish to use a server other than tmate.io
     };
-    tmux.enable = true;
+    tmux = {
+      enable = true;
+      mouse = true;
+      escapeTime = 0; # else nvim waits ~0.5s after <Esc>
+      historyLimit = 50000;
+      baseIndex = 1;
+      terminal = "tmux-256color"; # default "screen" has 8 colours: autosuggestions grey shows as white
+      prefix = "M-m"; # Ghostty sends ESC m on cmd+m (apps.nix)
+      extraConfig = ''
+        set -g renumber-windows on
+        bind | split-window -h -c "#{pane_current_path}"
+        bind - split-window -v -c "#{pane_current_path}"
+        bind c new-window -c "#{pane_current_path}"
+      '';
+      plugins = with pkgs.tmuxPlugins; [
+        resurrect
+        {
+          plugin = continuum; # keep LAST: it hooks status-right for autosave
+          extraConfig = ''
+            set -g @continuum-restore 'on'
+            set -g @continuum-save-interval '15'
+          '';
+        }
+      ];
+    };
+  };
+
+  home.shellAliases = {
+    cat = "bat --paging=never";
+    v = "nvim .";
   };
 }
