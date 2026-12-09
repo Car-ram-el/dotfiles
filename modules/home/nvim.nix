@@ -83,8 +83,23 @@
         "<leader>fd" = { action = "diagnostics"; options.desc = "Diagnostics"; };
         "<leader>f/" = { action = "current_buffer_fuzzy_find"; options.desc = "Search in buffer"; };
         "<leader><leader>" = { action = "resume"; options.desc = "Resume last picker"; };
+        "<leader>gb" = { action = "git_branches"; options.desc = "Git branches (enter = checkout)"; };
+        "<leader>gc" = { action = "git_commits"; options.desc = "Git commits"; };
+        "<leader>gC" = { action = "git_bcommits"; options.desc = "Git commits (this file)"; };
+        "<leader>gs" = { action = "git_status"; options.desc = "Git status"; };
       };
     };
+
+    # git
+    plugins.gitsigns.enable = true;
+    plugins.diffview.enable = true;
+    plugins.lazygit.enable = true;
+    # lazygit navigates with k/j; the global t-mode kj->Esc would kick it to normal mode
+    autoCmd = [{
+      event = "FileType";
+      pattern = "lazygit";
+      callback.__raw = "function() vim.keymap.set('t', 'k', 'k', { buffer = true, nowait = true }) end";
+    }];
     
     plugins.treesitter = {
       enable = true;
@@ -162,6 +177,17 @@
       { mode = "n"; key = "<leader>e"; action = "<cmd>NvimTreeToggle<cr>"; options.desc = "File tree"; }
       { mode = "n"; key = "<C-h>"; action = "<C-w>h"; options.desc = "Go to left window"; }
       { mode = "n"; key = "<C-l>"; action = "<C-w>l"; options.desc = "Go to right window"; }
+      { mode = "n"; key = "<leader>gg"; action = "<cmd>LazyGit<cr>"; options.desc = "LazyGit"; }
+      { mode = "n"; key = "<leader>gd"; action = "<cmd>DiffviewOpen<cr>"; options.desc = "Diff working tree"; }
+      { mode = "n"; key = "<leader>gD"; action = ":DiffviewOpen origin/staging...HEAD"; options.desc = "Diff vs ref (edit ref)"; }
+      { mode = "n"; key = "<leader>gh"; action = "<cmd>DiffviewFileHistory %<cr>"; options.desc = "File history"; }
+      { mode = "n"; key = "<leader>gq"; action = "<cmd>DiffviewClose<cr>"; options.desc = "Close diff"; }
+      { mode = "n"; key = "]h"; action = "<cmd>Gitsigns next_hunk<cr>"; options.desc = "Next hunk"; }
+      { mode = "n"; key = "[h"; action = "<cmd>Gitsigns prev_hunk<cr>"; options.desc = "Prev hunk"; }
+      { mode = "n"; key = "<leader>gp"; action = "<cmd>Gitsigns preview_hunk<cr>"; options.desc = "Preview hunk"; }
+      { mode = "n"; key = "<leader>ga"; action = "<cmd>Gitsigns stage_hunk<cr>"; options.desc = "Stage hunk"; }
+      { mode = "n"; key = "<leader>gr"; action = "<cmd>Gitsigns reset_hunk<cr>"; options.desc = "Reset hunk"; }
+      { mode = "n"; key = "<leader>gl"; action = "<cmd>Gitsigns blame_line<cr>"; options.desc = "Blame line"; }
     ];
   };
 }

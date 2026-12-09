@@ -12,6 +12,19 @@ in
   home.sessionVariables = {
     EDITOR = "nvim";
     GSHEET_WEBAPP_URL = "https://script.google.com/a/macros/juspay.in/s/AKfycbwQhVDlw6KcINHD-NKVvEF7WjcXvu8d-LBZrXB5kuMgz6vCimuVSYeBQULWDeY6D2zM/exec";
+
+    # euler local dev
+    LOGGING_VERSION = "V2";
+    LOGGER_RAW_SQL = "true";
+    DEV_POSTGRES_CONNECT_PORT = "5435";
+    SHOULD_LOG_INCOMING_REQUEST = "False";
+    IS_LOCAL_TESTING = "true";
+    DEV_S3_UPLOAD_ENABLED = "True";
+    API_ORDER_PORT = "8081";
+    API_TXN_PORT = "8080";
+    INTERNAL_RECON_RS_KEY = "dummy";
+    INTERNAL_RECON_HOST_URL = "http://localhost:4000";
+    DUMP_TYPE_RULES = "True";
   };
 
   # secrets outside the repo; only names tracked here
