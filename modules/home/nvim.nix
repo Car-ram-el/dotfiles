@@ -33,7 +33,15 @@
     # completion
     plugins.blink-cmp = {
       enable = true;
-      settings.keymap.preset = "super-tab";
+      settings = {
+        keymap = {
+          preset = "enter";
+          "<Tab>" = [ "select_next" "snippet_forward" "fallback" ];
+          "<S-Tab>" = [ "select_prev" "snippet_backward" "fallback" ];
+        };
+        # nothing preselected, so Enter only accepts after you Tab onto an item
+        completion.list.selection.preselect = false;
+      };
     };
     plugins.friendly-snippets.enable = true;
     plugins.nvim-autopairs.enable = true;

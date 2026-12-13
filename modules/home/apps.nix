@@ -6,6 +6,7 @@
   
   home.packages = [ pkgs.maccy ];
 
+  # reload window= cmd shft ,
   programs.ghostty = {
     enable = true;
     package = pkgs.ghostty-bin;
@@ -13,6 +14,7 @@
       font-family = "JetBrains Mono";
       font-size = 14;
       theme = "Spacedust";
+      # theme = "Gruvbox Material";
       mouse-hide-while-typing = true;
       window-decoration = true;
       background-blur-radius = 20;

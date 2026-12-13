@@ -1,9 +1,9 @@
-{ config, ... }:
+{ lib, ... }:
 {
   home.sessionPath = [ "$HOME/.local/bin" ];
 
   programs = {
-    # on macOS, you probably don't need this
+    # on macOS you probably don't need this
     bash = {
       enable = true;
       initExtra = ''
@@ -38,19 +38,82 @@
       enable = true;
       settings = {
         add_newline = false;
-        username = {
-          style_user = "blue bold";
-          style_root = "red bold";
-          format = "[${config.me.fullname}]($style) ";
-          disabled = false;
-          show_always = true;
+
+        palette = "spacedust_calm";
+
+        palettes = {
+          spacedust_calm = {
+            dir = "#62b6a8";
+            branch = "#9a7b6c";
+            state = "#d98a4e";
+            duration = "#6e5346";
+            ok = "#ecf0c1";
+            err = "dimmed red";
+            vim = "#4a9d8f";
+          };
+          gruvbox_warm_calm = {
+            dir = "#a9b665";
+            branch = "#b8a994";
+            state = "#e3b268";
+            duration = "#928374";
+            ok = "#d4be98";
+            err = "#cc241d";
+            vim = "#b57614";
+          };
+          gruvbox_almond = {
+            dir = "#e8bc8a";
+            branch = "#bca992";
+            state = "#e3a65e";
+            duration = "#928374";
+            ok = "#e2b866";
+            err = "#c45c4b";
+            vim = "#89b482";
+          };
         };
-        hostname = {
-          ssh_only = false;
-          ssh_symbol = "🌐 ";
-          format = "on [$hostname](bold red) ";
-          trim_at = ".local";
-          disabled = false;
+
+        format = lib.concatStrings [
+          "$directory"
+          "$git_branch"
+          "$git_state"
+          "$git_status"
+          "$cmd_duration"
+          "$character"
+        ];
+
+        directory = {
+          style = "bold dir";
+        };
+
+        git_branch = {
+          style = "branch";
+          format = "[$branch]($style) ";
+        };
+
+        git_state = {
+          style = "state";
+        };
+
+        git_status = {
+          format = "([(*$conflicted$untracked$modified$staged$renamed$deleted)](soft_amber) )([($ahead_behind$stashed)]($style) )";
+          style = "dir";
+          conflicted = "";
+          untracked = "";
+          modified = "";
+          staged = "";
+          renamed = "";
+          deleted = "";
+          stashed = "≡";
+        };
+
+        cmd_duration = {
+          style = "duration";
+          format = "[$duration]($style) ";
+        };
+
+        character = {
+          success_symbol = ''[\$](ok)'';
+          error_symbol = ''[\$](err)'';
+          vimcmd_symbol = ''[\$](vim)'';
         };
       };
     };
