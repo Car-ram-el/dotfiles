@@ -36,12 +36,8 @@ in
     file = ../../secrets/remembrall-git-crypt-key.age;
     path = "${config.home.homeDirectory}/.config/secrets/remembrall-git-crypt-key";
   };
-  # agenix CLI with the key preset, in every shell and script
-  home.packages = [
-    (pkgs.writeShellScriptBin "agenix" ''
-      exec ${agenix.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/agenix -i ${config.home.homeDirectory}/.config/age/key.txt "$@"
-    '')
-  ];
+  home.packages = [ agenix.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+  programs.zsh.shellAliases.agenix = "agenix -i ${config.home.homeDirectory}/.config/age/key.txt";
 
   programs.zsh.initContent = ''
     [ -f "${env}" ] && . "${env}"
