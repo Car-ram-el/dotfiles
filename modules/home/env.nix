@@ -36,8 +36,13 @@ in
     file = ../../secrets/remembrall-git-crypt-key.age;
     path = "${config.home.homeDirectory}/.config/secrets/remembrall-git-crypt-key";
   };
-  home.packages = [ agenix.packages.${pkgs.stdenv.hostPlatform.system}.default ];
-  programs.zsh.shellAliases.agenix = "agenix -i ${config.home.homeDirectory}/.config/age/key.txt";
+  # agenix from any directory: runs at the repo root (where agenix-rules.nix is) with the key preset
+  home.packages = [
+    (pkgs.writeShellScriptBin "agenix" ''
+      cd ${config.home.homeDirectory}/.config/home-manager
+      exec ${agenix.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/agenix -i ${config.home.homeDirectory}/.config/age/key.txt "$@"
+    '')
+  ];
 
   programs.zsh.initContent = ''
     [ -f "${env}" ] && . "${env}"

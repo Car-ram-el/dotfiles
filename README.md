@@ -23,7 +23,7 @@ secrets/env.age  (ciphertext, in git)        ~/.config/age/key.txt (never in git
 
 - Wiring: `flake.nix` (agenix input), `modules/home/env.nix` (identity, secrets, paths, zsh).
 - Recipients and the list of secrets with where to regenerate each: `agenix-rules.nix`.
-- View: `agenix -d secrets/env.age`. Edit: `agenix -e secrets/env.age` (decrypts to $EDITOR, re-encrypts on save), then `nix run`; new shells pick it up. Run both from the repo root; the `agenix` alias adds `-i ~/.config/age/key.txt` (new shell after `nix run`).
+- View: `agenix -d secrets/env.age`. Edit: `agenix -e secrets/env.age` (decrypts to $EDITOR, re-encrypts on save), then `nix run`; new shells pick it up. Works from any directory: `agenix` on PATH is a wrapper that runs at the repo root with `-i ~/.config/age/key.txt`.
 - Add a secret file: `agenix -e secrets/<name>.age` after listing it in `agenix-rules.nix`, then add `age.secrets.<name>` in `env.nix`.
 - Projects read env vars (`$NAME`), never the file. Only non-shell callers (launchd, cron) source `~/.config/secrets/env`.
 - Lost key = lost secrets: back up `key.txt`; rotating means re-encrypting every `.age` file.
