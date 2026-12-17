@@ -1,14 +1,7 @@
-{ config, lib, ... }:
+{ flake, config, pkgs, ... }:
 let
-  # name -> where to get it; the template carries these as comments
-  secrets = {
-    JIRA_API_TOKEN = "Jira API token: https://id.atlassian.com/manage-profile/security/api-tokens";
-    BITBUCKET_TOKEN = "Bitbucket token for the bitbucket MCP server in ~/.claude/.mcp.json";
-    BITBUCKET_HTTPS_ACCESS_TOKEN = "Bitbucket HTTP access token, sent as Bearer: Bitbucket > avatar > Manage account > HTTP access tokens";
-    GSHEET_WEBAPP_SECRET = "shared secret of the Apps Script webapp at GSHEET_WEBAPP_URL";
-    JENKINS_API_TOKEN = "Jenkins API token for remembrall: Jenkins > your name > Security > API Token > Add new token";
-  };
-  secretsFile = "${config.home.homeDirectory}/.config/secrets/env";
+  inherit (flake.inputs) agenix;
+  env = config.age.secrets.env.path;
 in
 {
   # non-secrets
@@ -30,23 +23,27 @@ in
     DUMP_TYPE_RULES = "True";
   };
 
-  # secrets outside the repo; only names tracked here
+  # secrets/env.age (names and where to get each: agenix-rules.nix); edit from the repo root: `agenix -e secrets/env.age`
+  imports = [ agenix.homeManagerModules.default ];
+  age.identityPaths = [ "${config.home.homeDirectory}/.config/age/key.txt" ];
+  # decrypted at login into a temp dir; the stable paths below are symlinks to it
+  age.secrets.env = {
+    file = ../../secrets/env.age;
+    path = "${config.home.homeDirectory}/.config/secrets/env";
+  };
+  # new machine: git-crypt unlock ~/.config/secrets/remembrall-git-crypt-key
+  age.secrets.remembrall-git-crypt-key = {
+    file = ../../secrets/remembrall-git-crypt-key.age;
+    path = "${config.home.homeDirectory}/.config/secrets/remembrall-git-crypt-key";
+  };
+  # agenix CLI with the key preset, in every shell and script
+  home.packages = [
+    (pkgs.writeShellScriptBin "agenix" ''
+      exec ${agenix.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/agenix -i ${config.home.homeDirectory}/.config/age/key.txt "$@"
+    '')
+  ];
+
   programs.zsh.initContent = ''
-    [ -f "${secretsFile}" ] && . "${secretsFile}"
-  '';
-
-  # generated from list
-  home.file.".config/secrets/env.template".text =
-    lib.concatStrings (lib.mapAttrsToList (n: hint: "# ${hint}\nexport ${n}=\n") secrets);
-
-  home.activation.checkSecrets = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if [ -f "${secretsFile}" ]; then
-      ( set +eu; . "${secretsFile}" >/dev/null 2>&1
-        for n in ${lib.escapeShellArgs (builtins.attrNames secrets)}; do
-          [ -n "''${!n:-}" ] || echo "warning: $n not set in ${secretsFile}"
-        done )
-    else
-      echo "warning: ${secretsFile} missing; copy env.template there (chmod 600)"
-    fi
+    [ -f "${env}" ] && . "${env}"
   '';
 }

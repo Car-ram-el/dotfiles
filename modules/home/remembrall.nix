@@ -1,12 +1,14 @@
 { config, ... }:
 let
   home = config.home.homeDirectory;
+  env = config.age.secrets.env.path;
 in
 {
   launchd.agents.remembrall = {
     enable = true;
     config = {
-      ProgramArguments = [ "${home}/.local/bin/remembrall" ];
+      # tokens come from the agenix env file; until it is decrypted at login KeepAlive retries
+      ProgramArguments = [ "/bin/sh" "-c" ". \"${env}\" && exec ${home}/.local/bin/remembrall" ];
       # config.json is read relative to the working directory
       WorkingDirectory = "${home}/bar-sides/remembrall";
       RunAtLoad = true;
