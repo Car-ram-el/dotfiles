@@ -21,6 +21,10 @@ in
     INTERNAL_RECON_RS_KEY = "dummy";
     INTERNAL_RECON_HOST_URL = "http://localhost:4000";
     DUMP_TYPE_RULES = "True";
+
+    SHOULD_ADD_KVV2_KEY_IN_ROW = "False";
+    THROW_KVv2_MISMATCH_ERROR = "False";
+    THROW_ERROR_FOR_NO_KVv2_ON_CREATE = "False";
   };
 
   # secrets/env.age (names and where to get each: agenix-rules.nix); edit from the repo root: `agenix -e secrets/env.age`
