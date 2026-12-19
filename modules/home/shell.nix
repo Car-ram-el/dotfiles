@@ -17,6 +17,27 @@
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
       enableCompletion = true;
+      initContent = ''
+        # cabal init asks `git config --global`, which skips includeIf; pass the identity git resolves here.
+        # includeIf needs a repo on disk, so outside one a throwaway repo stands in for the future .git.
+        cabal() {
+          if [ "$1" = init ]; then
+            shift
+            local gitdir probe="" name email
+            if ! gitdir=$(git rev-parse --absolute-git-dir 2>/dev/null); then
+              probe=$(mktemp -d "$PWD/.git-probe.XXXXXX") || return
+              git init -q --bare "$probe"
+              gitdir=$probe
+            fi
+            name=$(git --git-dir="$gitdir" config user.name)
+            email=$(git --git-dir="$gitdir" config user.email)
+            [ -n "$probe" ] && rm -rf "$probe"
+            command cabal init --author="$name" --email="$email" "$@"
+          else
+            command cabal "$@"
+          fi
+        }
+      '';
       envExtra = ''
         # Custom ~/.zshenv goes here
       '';
